@@ -15,7 +15,7 @@ export async function GET(request: NextRequest) {
 
     const searchParams = request.nextUrl.searchParams;
     const type = searchParams.get('type'); // 'manager' | 'specialist'
-    const filter = searchParams.get('filter') as 'all' | 'overdue' | 'dueToday' | null;
+    const filter = searchParams.get('filter') as 'all' | 'overdue' | 'dueToday' | 'totals' | null;
 
     if (type === 'manager') {
       const data = await getManagerTasksData();
